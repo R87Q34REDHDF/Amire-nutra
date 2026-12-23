@@ -1,0 +1,52 @@
+.footer{background:#211832;color:#ddd7e5;font-size:14px}
+.brandRow,.brand,.actions,.location,.address,.legal{display:flex;align-items:center}
+.brandRow{gap:24px;padding-block:26px;border-bottom:1px solid #ffffff20}
+.brand{gap:16px;flex:1;min-width:0}
+.brand p{max-width:32ch;line-height:1.55}
+.logo{flex:none;display:block;width:130px;padding:4px 7px;background:white;border-radius:7px}
+.logo img{width:100%;height:auto}
+.molecule{flex:none;color:var(--orange);opacity:.42}
+.actions{gap:8px;flex-wrap:wrap}
+.actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 13px;border:1px solid #ffffff58;border-radius:8px;font-weight:750;transition:background-color 200ms,color 200ms,border-color 200ms}
+.actions svg,.contact svg,.legal svg,.address svg{flex:none}
+.actions .outline{color:white}
+.actions .outline:hover{background:#ffffff10;border-color:var(--orange)}
+.actions .primary{color:var(--ink);background:var(--orange);border-color:var(--orange)}
+.actions .primary:hover{background:white;border-color:white}
+.actions button svg,.mobileGroup summary svg{transition:transform 200ms ease}
+.actions button[aria-expanded=true] svg,.mobileGroup[open] summary svg{transform:rotate(180deg)}
+.contactDock{flex:none;width:96px;min-height:44px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,46px);padding-block:26px}
+.heading{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:17px;font-weight:750;color:white}
+.heading::before{content:"";width:12px;height:2px;background:var(--orange);flex:none}
+.grid a,.legal :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:32px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color 200ms,text-decoration-color 200ms}
+.grid a:hover,.legal :is(a,button):hover{color:white;text-decoration-color:var(--orange)}
+.footer :is(a,button,summary):focus-visible{outline-color:var(--orange)}
+.products{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.mobileGroup{display:none}
+.location{justify-content:space-between;gap:12px;padding-block:15px;border-block:1px solid #ffffff20}
+.address{gap:11px}
+.address svg,.contact svg{color:var(--orange)}
+.addressLabel{display:block;margin-bottom:3px;color:white}
+.address address{font-style:normal}
+.mapPanel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 240ms ease,opacity 240ms ease,visibility 0s linear 240ms}
+.mapPanel[data-open=true]{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
+.mapPanel>div{overflow:hidden;min-height:0}
+.mapPanel .map{min-height:clamp(250px,30vw,340px);margin-block:12px;border-color:#ffffff20;border-radius:12px;box-shadow:none}
+.legal{gap:18px;flex-wrap:wrap;padding-block:12px;font-size:13px}
+.legal p{margin-right:auto}
+.legal button{color:white}
+@media(max-width:1100px){.molecule{display:none}.grid{column-gap:16px}}
+@media(max-width:900px) and (min-width:681px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.brandRow{flex-wrap:wrap}}
+@media(max-width:680px){
+ .brandRow,.location{display:grid;justify-content:stretch;gap:13px;padding-block:17px}
+ .brand{gap:11px;font-size:13px}.logo{width:100px}
+ .actions{gap:7px}.actions :is(a,button){min-height:44px;padding-inline:9px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:0;padding-block:5px 14px}
+ .desktopGroup{display:none}.mobileGroup{display:block;border-bottom:1px solid #ffffff20}
+ .mobileGroup summary{min-height:48px;margin:0;list-style:none}
+ .mobileGroup summary::-webkit-details-marker{display:none}
+ .mobileGroup summary svg{margin-left:auto}.mobileGroup ul{padding:0 0 9px 21px}
+ .grid a{min-height:44px}.contact{padding-top:14px}.contact .heading{margin-bottom:3px}
+ .legal{gap:6px 13px}.legal p{width:100%}.legal :is(a,button){min-height:44px}
+}
